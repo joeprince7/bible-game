@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>讀經遊戲</title>
+<meta name="claude:search" content="繁體中文的讀經小遊戲。玩家用爬梯子抽出一款 15 秒內的小遊戲，玩完後出現今日經文，還能用遮字練習背經。畫面是黎明天空與青山上的木梯，九款遊戲包括棒球、打地鼠、接蘋果、切水果和翻牌配對。Bible verse game, Amidakuji ladder draw, mini games, memory verse.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="app/style.css" rel="stylesheet">
+</head>
+<body>
+
+<main id="home" class="view">
+  <svg class="scene" viewBox="0 0 720 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="560" cy="300" r="120" fill="var(--sun)" opacity=".35"/><circle cx="560" cy="300" r="74" fill="var(--sun)"/>
+    <g fill="#fff" opacity=".55"><ellipse cx="90" cy="230" rx="150" ry="24"/><ellipse cx="150" cy="208" rx="70" ry="28"/><ellipse cx="640" cy="420" rx="170" ry="22"/><ellipse cx="600" cy="400" rx="70" ry="26"/></g>
+    <path d="M0 610Q150 480 330 590T720 540V900H0Z" fill="var(--far)"/>
+    <path d="M0 690Q210 580 420 680T720 640V900H0Z" fill="var(--mid)"/>
+    <path d="M0 745Q260 690 470 745T720 725V900H0Z" fill="var(--land)"/>
+  </svg>
+  <div class="wrap">
+    <h1 id="heading"></h1>
+    <p id="peek"></p>
+    <p class="say" id="say" role="status"></p>
+    <div class="lad" id="ends"></div>
+    <div class="mid"><svg id="lines" aria-hidden="true"></svg><div class="fog" id="fog"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="#c9dbe6"><ellipse cx="80" cy="152" rx="80" ry="44"/><ellipse cx="200" cy="162" rx="105" ry="38"/><ellipse cx="320" cy="152" rx="80" ry="44"/></g><g fill="#fffdf6"><rect y="52" width="400" height="98" rx="46"/><ellipse cx="82" cy="58" rx="74" ry="44"/><ellipse cx="196" cy="50" rx="92" ry="50"/><ellipse cx="316" cy="60" rx="78" ry="42"/><ellipse cx="84" cy="142" rx="80" ry="42"/><ellipse cx="200" cy="152" rx="100" ry="38"/><ellipse cx="318" cy="142" rx="80" ry="42"/></g></svg><span id="cloud">選一個號碼往上爬</span></div></div>
+    <div class="lad" id="starts"></div>
+    <section class="round" id="round">
+      <header><span id="count"></span><span class="btns"><button id="today" class="now" type="button">看今日經文</button><button id="reset" type="button">重新開始這一輪</button></span></header>
+      <p id="choose" hidden>點遊戲名稱可以直接玩，不列入這一輪的紀錄。</p>
+      <ul id="list"></ul>
+    </section>
+  </div>
+</main>
+
+<main id="play" class="view" hidden>
+  <div class="game">
+    <div class="hud"><span id="left"></span><span id="gname"></span><span id="score"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="stage"><canvas id="cv" tabindex="0" aria-label="遊戲畫面"></canvas>
+      <div class="card" id="intro"><div><canvas id="gicon" width="200" height="200"></canvas><h2 id="iname"></h2><p id="ihow"></p><button id="go" class="main" type="button">開始玩</button></div></div>
+      <div class="card" id="result" hidden><div><h2 id="rhead"></h2><div class="stars" id="stars" role="img"></div><p id="reply"></p><p id="rsay"></p><button id="toverse" class="main" type="button">看今日經文</button></div></div>
+    </div>
+  </div>
+</main>
+
+<main id="verse" class="view" hidden>
+  <svg class="scene" viewBox="0 0 720 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="360" cy="190" r="190" fill="var(--sun)" opacity=".3"/><circle cx="360" cy="190" r="120" fill="var(--sun)" opacity=".7"/>
+    <path d="M0 640Q180 520 380 620T720 580V900H0Z" fill="var(--far)"/><path d="M0 730Q250 630 460 720T720 690V900H0Z" fill="var(--mid)"/><path d="M0 800Q260 740 470 800T720 780V900H0Z" fill="var(--land)"/>
+  </svg>
+  <div class="wrap leaf">
+    <p class="day" id="day"></p><h2 id="ref"></h2>
+    <p class="verse" id="text"></p>
+    <div class="tools" id="tools" hidden>
+      <p>點一下紅色空格可以看答案。</p>
+      <div class="seg" role="group" aria-label="遮住多少字"><button type="button" data-l="0.25">少一點</button><button type="button" data-l="0.5">一半</button><button type="button" data-l="1">全部遮住</button></div>
+      <div class="btns"><button id="again" class="plain" type="button">換一組空格</button></div>
+    </div>
+    <div class="btns"><button id="recite" class="main" type="button">背經</button><button id="finish" class="plain" type="button">結束</button></div>
+    <p class="note" id="note"></p>
+  </div>
+</main>
+
+<main id="admin" class="view" hidden>
+  <div class="wrap leaf">
+    <div class="menu top"><button id="leave" class="plain" type="button">返回</button></div>
+    <h2>管理頁面</h2>
+    <div class="menu"><button id="mode" type="button" role="switch"><span>管理員模式</span><b></b></button><button id="pause" type="button" role="switch"><span>暫停公告</span><b></b></button>
+      <p id="pausenote" class="hint"></p>
+      <button class="plain" type="button" data-edit="verses" aria-expanded="false">編輯經文</button>
+      <button class="plain" type="button" data-edit="replies" aria-expanded="false">編輯回應</button>
+      <button class="plain" type="button" data-edit="config" aria-expanded="false">編輯設定</button></div>
+    <section id="files" class="files" hidden></section>
+    <section class="days"><h3>接下來 7 天的經文</h3><ol id="days"></ol><p class="hint" id="rule"></p></section>
+  </div>
+</main>
+
+<script src="games/kit.js"></script>
+<script src="app/content.js"></script>
+<script src="app/main.js"></script>
+<script src="app/admin.js"></script>
+</body>
+</html>
