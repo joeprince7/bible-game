@@ -16,11 +16,11 @@
 
   "games": [
     {"id": "bat", "name": "棒球打擊場", "on": true, "time": 15, "full": 7},
-    {"id": "mole", "name": "打地鼠", "on": true, "time": 15, "full": 12},
-    {"id": "basket", "name": "籃子接蘋果", "on": true, "time": 15, "full": 10},
+    {"id": "mole", "name": "打地鼠", "on": true, "time": 10, "full": 8},
+    {"id": "basket", "name": "籃子接蘋果", "on": true, "time": 10, "full": 7},
     {"id": "dial", "name": "抓準時機停指針", "on": true, "time": 15, "full": 7},
     {"id": "freeze", "name": "一二三木頭人", "on": true, "time": 15, "full": 100},
-    {"id": "slice", "name": "切水果", "on": true, "time": 15, "full": 11},
+    {"id": "slice", "name": "切水果", "on": true, "time": 10, "full": 7},
     {"id": "pairs", "name": "翻牌配對", "on": true, "time": 15, "full": 4},
     {"id": "order", "name": "記住順序點按", "on": true, "time": 15, "full": 2},
     {"id": "cans", "name": "拋物線打罐頭", "on": true, "time": 15, "full": 7}
