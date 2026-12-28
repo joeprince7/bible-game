@@ -25,7 +25,7 @@ h1{display:flex;gap:.4em;color:var(--onsky);font-size:clamp(16px,5vw,30px);line-
 h1 span:first-child{flex:none}
 #peek{font:700 clamp(16px,5vw,30px)/1.35 "LXGW WenKai TC","BiauKai","DFKai-SB",serif;color:#ffee6b;text-shadow:0 0 3px #12324d,0 0 3px #12324d,0 1px 5px #12324d,0 1px 2px #12324d;letter-spacing:.03em;min-height:1.35em;text-wrap:balance}
 .who{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
-#face{flex:none;width:clamp(76px,22vw,104px);aspect-ratio:1}
+#face{flex:none;width:clamp(95px,27.5vw,130px);aspect-ratio:1}
 .say{font-size:18px;margin:4px 0 0;color:var(--onsky);min-height:28px}
 .say:empty{display:none}
 .lad{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
