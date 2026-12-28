@@ -62,6 +62,7 @@ function newLadder() {
 function reveal() { // 選了號碼才顯示遊戲圖示和名稱
   [...$('ends').children].forEach((d, i) => { const g = GAMES.find(g => g.id === lad.ends[i]), [c, name, q] = d.children; icon(c, g); name.textContent = g.name; q.remove(); });
 }
+at($('face').getContext('2d'), 120, 120, 2.4, S.avatar); // 首頁的主角頭貼
 function drawPeek() { // 今日經文預告：出處加前三個字（標點不算字數）
   const v = verseOn(todayKey());
   $('peek').textContent = v ? `${v.ref} ${v.text.match(/^(?:[^\p{L}]*\p{L}){1,3}/u)?.[0] || ''}...` : '';
@@ -130,10 +131,11 @@ function paint() {
   const k = cv.clientWidth * Math.min(devicePixelRatio || 1, 2) / W, w = Math.round(W * k); if (!w) return;
   if (cv.width !== w) { cv.width = w; cv.height = Math.round(H * k); }
   ctx.setTransform(k, 0, 0, k, 0, 0); run.it.draw(ctx);
+  if (run.G.face) { const [x, y, r] = run.G.face; at(ctx, x, y, r / 50, k => S.avatar(k, run.glad > 0)); } // 沒有人物的遊戲：角落放主角小頭貼，得分時會笑
   for (const p of run.fx) { ctx.globalAlpha = Math.min(1, p.t * 2.5); ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.font = `900 24px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const y = p.y - (.9 - p.t) * 40, x = clamp(p.x, 70, 290); ctx.strokeText(p.s, x, y); ctx.fillStyle = p.f; ctx.fillText(p.s, x, y); ctx.globalAlpha = 1; }
 }
 function advance(dt) {
-  const { g, it, fx } = run; g.left -= dt; it.step(dt); for (const p of fx) p.t -= dt; run.fx = fx.filter(p => p.t > 0); g.pop = (x, y, s, f) => run.fx.push({ x, y, s, f, t: .9 });
+  const { g, it, fx } = run; g.left -= dt; const had = g.score; it.step(dt); run.glad = g.score > had ? .7 : (run.glad || 0) - dt; for (const p of fx) p.t -= dt; run.fx = fx.filter(p => p.t > 0); g.pop = (x, y, s, f) => run.fx.push({ x, y, s, f, t: .9 });
   if (g.left <= 0 || g.done) finish();
 }
 function frame(t) { if (!run?.on) return; const dt = Math.min(.05, (t - run.prev) / 1000 || 0); run.prev = t; advance(dt); hud(); paint(); if (run.on) requestAnimationFrame(frame); }
