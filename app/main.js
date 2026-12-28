@@ -63,8 +63,8 @@ function reveal() { // 選了號碼才顯示遊戲圖示和名稱
   [...$('ends').children].forEach((d, i) => { const g = GAMES.find(g => g.id === lad.ends[i]), [c, name, q] = d.children; icon(c, g); name.textContent = g.name; q.remove(); });
 }
 { // 首頁的主角頭貼和名牌（只有首頁有名牌，遊戲角落的小頭貼沒有）
-  const f = $('face'), c = f.getContext('2d'), name = '我是小瑜'; f.width = f.height = 300; f.setAttribute('aria-label', `主角頭貼：${name}`);
-  at(c, 150, 121, 2.4, S.avatar); box(c, 14, 224, 272, 74, 37, '#fffaf0'); box(c, 20, 230, 260, 62, 31, '#c9382c'); words(c, name, 150, 263, 54, '#fff', 900);
+  const f = $('face'), c = f.getContext('2d'), name = '小妤'; f.width = f.height = 272; f.setAttribute('aria-label', `主角頭貼：${name}`);
+  at(c, 136, 121, 2.4, S.avatar); box(c, 52, 200, 168, 72, 36, '#fffaf0'); box(c, 58, 206, 156, 60, 30, '#c9382c'); words(c, name, 136, 238, 54, '#fff', 900);
 }
 function drawPeek() { // 今日經文預告：出處加前三個字（標點不算字數）
   const v = verseOn(todayKey());
