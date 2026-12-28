@@ -4,7 +4,7 @@ defineGame({
   say: s => `三輪猜中 ${s} 次`,
   icon(c) { disc(c, 50, 84, 44, '#a9632f', 10); for (const x of [22, 78]) at(c, x, 54, .5, S.cup); disc(c, 50, 79, 7, '#b3480f'); disc(c, 49, 78, 5.6, '#ff9d2e'); at(c, 50, 32, .5, S.cup, -.12); },
   make(g) {
-    const SLOT = [68, 180, 292], BASE = 382, SHUFFLE = 3, SWAPS = [6, 8, 10]; // 三個位置、杯底高度、每輪換位置的秒數、三輪各換幾次
+    const SLOT = [68, 180, 292], BASE = 382, SHUFFLE = 3, SWAPS = [6, 10, 13]; // 三個位置、杯底高度、每輪換位置的秒數、三輪各換幾次
     const NEXT = [105, 432, 150, 38];
     let round = 0, mode = 'show', t = 0, bead = 0, at3 = [0, 1, 2], pair = null, n = 0, guess = -1; // at3[杯子] = 目前在哪個位置；bead 是珠子所在的杯子，整輪不會換杯
     const marks = [], lift = [0, 0, 0], cupAt = slot => at3.indexOf(slot);
