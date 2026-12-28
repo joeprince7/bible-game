@@ -18,6 +18,7 @@
     {"id": "bat", "name": "棒球打擊場", "on": true, "time": 15, "full": 7},
     {"id": "mole", "name": "打地鼠", "on": true, "time": 10, "full": 8},
     {"id": "basket", "name": "籃子接蘋果", "on": false, "time": 10, "full": 7},
+     {"id": "cups", "name": "三杯猜珠子", "on": true, "time": 20, "full": 3},
     {"id": "eggs", "name": "穀倉接雞蛋", "on": true, "time": 15, "full": 13},
     {"id": "jump", "name": "跳跳躲球", "on": true, "time": 10, "full": 5},
     {"id": "dial", "name": "抓準時機停指針", "on": true, "time": 15, "full": 7},
