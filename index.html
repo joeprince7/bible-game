@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>讀經遊戲</title>
-<meta name="claude:search" content="繁體中文的讀經小遊戲。玩家用爬梯子抽出一款 15 秒內的小遊戲，玩完後出現今日經文，還能用遮字練習背經。畫面是黎明天空與青山上的木梯，九款遊戲包括棒球、打地鼠、接蘋果、切水果和翻牌配對。Bible verse game, Amidakuji ladder draw, mini games, memory verse.">
+<meta name="claude:search" content="繁體中文的讀經小遊戲。玩家用爬梯子抽出一款 15 秒內的小遊戲，玩完後出現今日經文，還能用遮字練習背經。畫面是黎明天空與青山上的木梯，九款遊戲包括棒球、打地鼠、接雞蛋、切水果和翻牌配對，主角是一位短髮的農場女孩。Bible verse game, Amidakuji ladder draw, mini games, memory verse.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -21,8 +21,7 @@
   </svg>
   <div class="wrap">
     <h1 id="heading"></h1>
-    <p id="peek"></p>
-    <p class="say" id="say" role="status"></p>
+    <div class="who"><canvas id="face" width="240" height="240" role="img" aria-label="主角頭貼"></canvas><div><p id="peek"></p><p class="say" id="say" role="status"></p></div></div>
     <div class="lad" id="ends"></div>
     <div class="mid"><svg id="lines" aria-hidden="true"></svg><div class="fog" id="fog"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="#c9dbe6"><ellipse cx="80" cy="152" rx="80" ry="44"/><ellipse cx="200" cy="162" rx="105" ry="38"/><ellipse cx="320" cy="152" rx="80" ry="44"/></g><g fill="#fffdf6"><rect y="52" width="400" height="98" rx="46"/><ellipse cx="82" cy="58" rx="74" ry="44"/><ellipse cx="196" cy="50" rx="92" ry="50"/><ellipse cx="316" cy="60" rx="78" ry="42"/><ellipse cx="84" cy="142" rx="80" ry="42"/><ellipse cx="200" cy="152" rx="100" ry="38"/><ellipse cx="318" cy="142" rx="80" ry="42"/></g></svg><span id="cloud">選一個號碼往上爬</span></div></div>
     <div class="lad" id="starts"></div>
@@ -78,6 +77,7 @@
 </main>
 
 <script src="games/kit.js"></script>
+<script src="games/girl.js"></script>
 <script src="app/content.js"></script>
 <script src="app/main.js"></script>
 <script src="app/admin.js"></script>
