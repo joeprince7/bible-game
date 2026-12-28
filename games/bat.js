@@ -24,7 +24,7 @@ defineGame({
         field(c, 170);
         c.fillStyle = '#d8a566'; c.beginPath(); c.moveTo(150, 205); c.lineTo(210, 205); c.lineTo(330, H); c.lineTo(30, H); c.fill();
         disc(c, 180, 226, 34, '#c4884a', 9);
-        at(c, 180, 184, .8, k => S.kid(k, false, '#3476b0', p < 0 ? p * 14 : 0));
+        at(c, 180, 184, .8, k => S.girl(k, { raise: !hit && p < .06 ? clamp(1 + p * 2, 0, 1) : 0, smile: !!hit }));
         c.fillStyle = '#fff8ea'; c.beginPath(); c.moveTo(148, 418); c.lineTo(212, 418); c.lineTo(212, 432); c.lineTo(180, 448); c.lineTo(148, 432); c.fill();
         c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(180, 372, 34, 0, 7); c.stroke();
         if (hit) at(c, hit.x, hit.y, Math.max(.15, 1 - hit.t * .85), S.ball, hit.t * 9);

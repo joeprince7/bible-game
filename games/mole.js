@@ -1,6 +1,6 @@
 // 打地鼠
 defineGame({
-  id: 'mole', name: '打地鼠', how: '地鼠一冒出來就點牠。金色頭巾的地鼠值 3 分。', time: 15, full: 12,
+  id: 'mole', face: [38, 38, 28], name: '打地鼠', how: '地鼠一冒出來就點牠。金色頭巾的地鼠值 3 分。', time: 10, full: 8,
   say: s => `打到 ${s} 分`,
   icon(c) { disc(c, 50, 78, 40, '#4a2f1d', 13); c.save(); c.beginPath(); c.rect(0, 0, 100, 80); c.clip(); at(c, 50, 48, .85, S.mole); c.restore(); },
   make(g) {

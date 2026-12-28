@@ -1,6 +1,6 @@
 // 記住順序點按
 defineGame({
-  id: 'order', name: '記住順序點按', how: '看清楚亮起的順序，再照樣點一遍。從 3 個開始，答對就升級。', time: 15, full: 2,
+  id: 'order', face: [38, 38, 28], name: '記住順序點按', how: '看清楚亮起的順序，再照樣點一遍。從 3 個開始，答對就升級。', time: 15, full: 2,
   say: s => s ? `最多記住 ${[3, 5, 7, 9][s - 1]} 個` : '這次沒有過關，下次再試',
   icon(c) { for (const [i, f] of FRUITS.entries()) { const x = 28 + (i % 2) * 44, y = 28 + Math.floor(i / 2) * 44; box(c, x - 20, y - 20, 40, 40, 9, ['#f7b5a8', '#ffd9a3', '#fff0a8', '#b5dfb8'][i]); at(c, x, y, .42, S[f]); } },
   make(g) {

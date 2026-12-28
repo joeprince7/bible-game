@@ -1,6 +1,6 @@
 // 抓準時機停指針
 defineGame({
-  id: 'dial', name: '抓準時機停指針', how: '指針轉到紅色區域時點一下。共 3 次，越接近中央分數越高。', time: 15, full: 7, space: true,
+  id: 'dial', face: [38, 38, 28], name: '抓準時機停指針', how: '指針轉到紅色區域時點一下。共 3 次，越接近中央分數越高。', time: 15, full: 7, space: true,
   say: s => `停針得分 ${s} 分`,
   icon(c) { at(c, 50, 50, 1.1, S.dial); },
   make(g) {

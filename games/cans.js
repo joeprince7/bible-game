@@ -1,6 +1,6 @@
 // 拋物線打罐頭
 defineGame({
-  id: 'cans', name: '拋物線打罐頭', how: '按住畫面往左下拉，放手投球。共 3 顆球。', time: 15, full: 7,
+  id: 'cans', face: [38, 38, 28], name: '拋物線打罐頭', how: '按住畫面往左下拉，放手投球。共 3 顆球。', time: 15, full: 7,
   say: s => `打倒 ${s} 個罐頭`,
   icon(c) { at(c, 50, 28, .8, S.can); at(c, 34, 66, .8, k => S.can(k, '#3476b0')); at(c, 66, 66, .8, k => S.can(k, '#e39a24')); },
   make(g) {
@@ -40,7 +40,7 @@ defineGame({
         if (drag) { const [vx, vy] = vel(); p = [O[0] - vx / 14.5, O[1] - vy / 14.5]; }
         line(c, [[15, 362], p, [41, 362]], '#3a2a22', 4);
         if (ball) at(c, ball.x, ball.y, .25, S.ball, ball.x / 20); else if (left > 0) at(c, ...p, .27, S.ball);
-        words(c, `剩 ${left} 顆球`, 76, 28, 18, '#fff');
+        words(c, `剩 ${left} 顆球`, 122, 38, 18, '#fff');
       }
     };
   }

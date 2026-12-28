@@ -1,6 +1,6 @@
 // 切水果
 defineGame({
-  id: 'slice', name: '切水果', how: '手指劃過水果把它切開，別切到石頭。', time: 15, full: 11,
+  id: 'slice', face: [38, 38, 28], name: '切水果', how: '手指劃過水果把它切開，別切到石頭。', time: 10, full: 7,
   say: s => `切到 ${s} 分的水果`,
   icon(c) { at(c, 50, 52, 1, S.melon); line(c, [[14, 78], [86, 22]], '#fff', 6); },
   make(g) {

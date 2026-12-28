@@ -7,6 +7,7 @@
 //   time   秒數上限     full  目標分數（三顆星；達到一半算完成）。config.json 可以覆蓋這兩項
 //   say(s) 結果文字     icon(c) 在 100 x 100 的範圍畫圖示
 //   unit   分數單位（可省略，預設「 分」）    space  true 表示空白鍵等於點一下（可省略）
+//   face   [x, y, 半徑] 沒有人物的遊戲在這個角落放主角的小頭貼（可省略）
 //   make(g) 開始一局，回傳 { step(秒), draw(畫布), down(x,y), move(x,y), up() }，用不到的可以省略
 // })
 // g 由主程式提供：g.score 分數、g.left 剩餘秒數、g.time 總秒數、g.done = true 提早結束、g.keys 按住的按鍵、g.pop(x, y, 字, 色)
@@ -45,7 +46,6 @@ const S = {
   can(c, col = '#d2453a') { box(c, -17, -21, 34, 42, 4, '#c3c9cf'); box(c, -17, -14, 34, 28, 0, col); box(c, 8, -14, 9, 28, 0, '#0002'); box(c, -12, -14, 5, 28, 0, '#fff5'); disc(c, 0, -20, 17, '#e8ecef', 4); disc(c, 0, 0, 8, '#fff4d8'); },
   lamp(c) { disc(c, 0, -27, 9, '#ffb52e', 16); disc(c, 0, -22, 5, '#fff2b8', 9); c.fillStyle = '#b4622d'; c.beginPath(); c.moveTo(-36, 0); c.quadraticCurveTo(-30, 30, 4, 30); c.quadraticCurveTo(36, 28, 40, -8); c.quadraticCurveTo(20, 2, 0, -8); c.quadraticCurveTo(-18, -8, -36, 0); c.fill(); box(c, -14, 28, 32, 7, 3, '#8a4519'); },
   fish(c) { c.fillStyle = '#2f7fb8'; c.beginPath(); c.moveTo(18, 0); c.lineTo(40, -18); c.lineTo(36, 0); c.lineTo(40, 18); c.fill(); disc(c, -6, 0, 30, '#3f9bd6', 19); disc(c, -6, 8, 24, '#a9dcf2', 9); disc(c, -23, -4, 4, '#17324a'); line(c, [[-8, -10], [-4, 0], [-8, 9]], '#2f7fb8', 3); },
-  kid(c, back = true, shirt = '#e2573f', step = 0) { const a = Math.sin(step) * 6; line(c, [[-7, 22], [-8, 40 + a]], '#2d4a63', 9); line(c, [[7, 22], [8, 40 - a]], '#2d4a63', 9); box(c, -16, -8, 32, 36, 10, shirt); line(c, [[-17, 0], [-25, 14 - a]], shirt, 8); line(c, [[17, 0], [25, 14 + a]], shirt, 8); disc(c, 0, -24, 18, '#f3c9a0'); if (back) disc(c, 0, -27, 19, '#3a2a22', 17); else { c.save(); c.beginPath(); c.rect(-20, -46, 40, 17); c.clip(); disc(c, 0, -25, 19, '#3a2a22'); c.restore(); disc(c, -7, -22, 3, '#231812'); disc(c, 7, -22, 3, '#231812'); line(c, [[-5, -13], [5, -13]], '#a3483a', 3); } },
   tree(c) { box(c, -14, -10, 28, 80, 6, '#7a5132'); box(c, 4, -10, 10, 80, 4, '#5f3d24'); disc(c, -30, -34, 34, '#3f8f4a'); disc(c, 30, -34, 34, '#2f7a3c'); disc(c, 0, -58, 40, '#4fa455'); disc(c, -14, -70, 14, '#7cc47a', 9); },
   dial(c, zone = [-.6, .6], ang = .3) { disc(c, 3, 5, 40, '#0003'); disc(c, 0, 0, 40, '#2d4a63'); disc(c, 0, 0, 35, '#fff8e6'); c.fillStyle = '#e2573f'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 33, zone[0] - Math.PI / 2, zone[1] - Math.PI / 2); c.fill(); disc(c, 0, 0, 20, '#fff8e6'); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; line(c, [[Math.cos(a) * 30, Math.sin(a) * 30], [Math.cos(a) * 33, Math.sin(a) * 33]], INK, 1.6); } line(c, [[-Math.sin(ang) * 7, Math.cos(ang) * 7], [Math.sin(ang) * 29, -Math.cos(ang) * 29]], INK, 3.4); disc(c, 0, 0, 5, INK); },
 };
