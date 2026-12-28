@@ -19,6 +19,7 @@
     {"id": "mole", "name": "打地鼠", "on": true, "time": 10, "full": 8},
     {"id": "basket", "name": "籃子接蘋果", "on": false, "time": 10, "full": 7},
     {"id": "eggs", "name": "穀倉接雞蛋", "on": true, "time": 15, "full": 13},
+    {"id": "jump", "name": "跳跳躲球", "on": true, "time": 10, "full": 5},
     {"id": "dial", "name": "抓準時機停指針", "on": true, "time": 15, "full": 7},
     {"id": "freeze", "name": "一二三木頭人", "on": true, "time": 15, "full": 100},
     {"id": "slice", "name": "切水果", "on": true, "time": 10, "full": 7},
