@@ -26,6 +26,7 @@
     {"id": "leak", "name": "堵壩少女", "on": true, "time": 15, "full": 10},
     {"id": "tennis", "name": "打網球", "on": true, "time": 15, "full": 5},
     {"id": "lander", "name": "月球登陸", "on": true, "time": 15, "full": 5},
+    {"id": "bugs", "name": "打蜈蚣", "on": true, "time": 15, "full": 13},
     {"id": "eggs", "name": "穀倉接雞蛋", "on": true, "time": 15, "full": 13},
     {"id": "jump", "name": "跳跳躲球", "on": true, "time": 10, "full": 5},
     {"id": "dial", "name": "抓準時機停指針", "on": true, "time": 15, "full": 7},
