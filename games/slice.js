@@ -28,6 +28,7 @@ defineGame({
     return {
       get items() { return items; }, get only() { return now.only; }, get booms() { return booms; },
       step(dt) {
+        dt = Math.max(0, dt); // 開始的第一格，時間差可能是很小的負數
         t += dt; since += dt; shake = Math.max(0, shake - dt); const p = PLAN.findLast(p => t >= p.at); if (p !== now) { now = p; since = 0; wait = Math.min(wait, .25); }
         if ((wait -= dt) <= 0) now.rain ? rain() : launch();
         for (const o of [...items, ...bits]) { const d = dt * o.speed; o.vy += (now.rain && o.y < 0 ? 0 : 620) * d; o.x += o.vx * d; o.y += o.vy * d; o.a += o.w * d; }
