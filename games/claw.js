@@ -16,7 +16,7 @@ defineGame({
     const dolls = [], won = [], put = slot => dolls.push({ slot, kind: kind(), x: SLOTS[slot] + rnd(-9, 9), y: SIT, v: 0, rot: rnd(-.08, .08), age: 0, state: 'sit', gone: 0 });
     SLOTS.forEach((_, i) => put(i)); for (const d of dolls) d.age = 1;
     const refill = []; // 夾走的位置過一下會補新的娃娃
-    const speed = () => Math.min(165, 125 + g.score * 8), go = m => { mode = m; clock = 0; };
+    const speed = () => Math.min(181.5, 137.5 + g.score * 8.8), go = m => { mode = m; clock = 0; };
     return {
       dolls, get x() { return x; }, get dir() { return dir; }, get mode() { return mode; }, get waiting() { return wait > .6; },
       step(dt) {
@@ -63,7 +63,6 @@ defineGame({
         for (let i = 0; i < 12; i++) disc(c, 88 + i * 24, 347 + (i % 2) * 6, 11, ['#ffe08a', '#a9dcf2', '#ffffff', '#b9e3b0'][i % 4]);
         box(c, 20, 59, 320, 10, 5, '#8d99a5'); box(c, 20, 60, 320, 3, 2, '#dfe6ec');
         c.fillStyle = '#5a2030'; c.fillRect(18, 330, 62, 30);
-        if (mode === 'move' && !over) { c.setLineDash([6, 8]); line(c, [[x, y + 44], [x, FLOOR - 6]], '#ffffffcc', 5); line(c, [[x, y + 44], [x, FLOOR - 6]], '#d3241d', 2.5); c.setLineDash([]); } // 對準用的虛線
         const doll = d => { const s = Math.min(1, d.age * 4); if (d.state === 'sit') disc(c, d.x, FLOOR - 1, 24 * s, '#7a2a4033', 5); at(c, d.x, d.y + (1 - s) * 28, s, k => S.plush(k, d.kind), d.rot); };
         for (const d of dolls) if (d !== held && d.state !== 'win') doll(d);
         c.save(); c.beginPath(); c.rect(0, 0, W, 352); c.clip(); for (const d of dolls) if (d.state === 'win') doll(d); c.restore();
