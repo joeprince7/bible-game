@@ -57,7 +57,7 @@ function newLadder() {
   const stop = isPaused(); $('cloud').textContent = stop ? config.pausedText || '維修中...請稍後' : '選一個號碼往上爬';
   if (stop && !state.admin) for (const b of $('starts').children) { b.disabled = true; b.classList.add('off'); } // 暫停時玩家不能選，管理員仍可試玩
   $('ends').innerHTML = ends.map(() => '<div class="end"><canvas width="200" height="200"></canvas><span></span><b>？</b></div>').join('');
-  drawLines(); drawRound(); drawPeek();
+  drawRound(); drawPeek(); fitText(); drawLines();
 }
 function reveal() { // 選了號碼才顯示遊戲圖示和名稱
   [...$('ends').children].forEach((d, i) => { const g = GAMES.find(g => g.id === lad.ends[i]), [c, name, q] = d.children; icon(c, g); name.textContent = g.name; q.remove(); });
@@ -198,6 +198,10 @@ for (const b of document.querySelectorAll('.seg button')) b.onclick = () => { le
 $('reset').onclick = () => { if (lad.picked >= 0) return; state.played = []; save(); newLadder(); };
 const sizer = new ResizeObserver(() => { if (view === 'home' && lad && (lad.picked < 0 || lad.landed)) drawLines(); if (view === 'play' && run && !run.on) paint(); });
 sizer.observe($('lines')); sizer.observe(cv);
+function fitText() { // 標題和今日經文預告太寬就縮小字，不換行（手機字體放大、換成網路字型時都會重算）
+  for (const e of [$('heading'), $('peek')]) { e.style.setProperty('--fit', 1); const k = e.clientWidth / e.scrollWidth; if (k < 1) e.style.setProperty('--fit', Math.max(.6, k * .99)); }
+}
+addEventListener('resize', fitText); document.fonts?.addEventListener('loadingdone', fitText);
 
 function drawHeading() {
   const h = config.heading || {}, a = document.createElement('span'), b = document.createElement('span');

@@ -21,9 +21,9 @@ button:focus-visible{outline:4px solid #ffd24a;outline-offset:2px}
 #play::after,#admin::after{color:var(--onsky);opacity:.22}
 
 /* 爬梯子 */
-h1{display:flex;gap:.4em;color:var(--onsky);font-size:clamp(16px,5vw,30px);line-height:1.35;}
+h1{display:flex;gap:.4em;color:var(--onsky);font-size:calc(clamp(16px,5vw,30px)*var(--fit,1));line-height:1.35;white-space:nowrap}
 h1 span:first-child{flex:none}
-#peek{font:700 clamp(16px,5vw,30px)/1.35 "LXGW WenKai TC","BiauKai","DFKai-SB",serif;color:#ffee6b;text-shadow:0 0 3px #12324d,0 0 3px #12324d,0 1px 5px #12324d,0 1px 2px #12324d;letter-spacing:.03em;min-height:1.35em;text-wrap:balance}
+#peek{white-space:nowrap;font:700 calc(clamp(16px,5vw,30px)*var(--fit,1))/1.35 "LXGW WenKai TC","BiauKai","DFKai-SB",serif;color:#ffee6b;text-shadow:0 0 3px #12324d,0 0 3px #12324d,0 1px 5px #12324d,0 1px 2px #12324d;letter-spacing:.03em;min-height:1.35em}
 .who{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
 #face{flex:none;width:clamp(86px,25vw,118px);aspect-ratio:1}
 .say{font-size:18px;margin:4px 0 0;color:var(--onsky);min-height:28px}
@@ -34,8 +34,10 @@ h1 span:first-child{flex:none}
 .start:hover:enabled{background:#ffe9a8}
 .start:disabled{cursor:default;opacity:.65}
 .start.on{background:var(--red);color:#fff;opacity:1}
-/* 梯子的高度：用網址列還在時的畫面高度（svh）算，扣掉上下其他東西，讓整頁剛好放進手機畫面 */
-.mid{position:relative;height:clamp(200px,37vh,297px);height:clamp(165px,min(37.5svh,100svh - 157px - min(60vw,305px)),297px);margin:-6px 0}
+/* 首頁剛好一個畫面高（svh：網址列還在時看得到的高度）。梯子用剩下的高度，手機字體放大時就自動變矮 */
+#home{min-height:100vh;min-height:100svh}
+#home .wrap{flex:1;display:flex;flex-direction:column}
+.mid{position:relative;flex:1 0 140px;max-height:297px;max-height:min(37.5svh,297px);margin:-6px 0}
 .mid svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fog{font-size:22px;isolation:isolate;z-index:1;position:absolute;inset:14% 0;color:#17324a;display:grid;place-items:center;text-align:center;font-weight:700;padding:12px;transition:opacity .45s}
 .fog svg{position:absolute;inset:-9% 0;width:100%;height:118%;z-index:-1}
@@ -43,7 +45,7 @@ h1 span:first-child{flex:none}
 .end{background:var(--paper);border-radius:16px;padding:8px 3px 10px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;max-width:124px;text-wrap:balance;box-shadow:0 4px 0 #0002}
 .end{position:relative;z-index:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .end span{display:grid;place-items:center;min-height:2.5em}
-.end b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(56px,13vw,76px);font-weight:900;line-height:1}
+.end b{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(56px,13vw,76px);font-weight:900;line-height:1}
 .end canvas{width:min(100%,68px);aspect-ratio:1;display:block;margin:0 auto 4px}
 .end.on{outline:5px solid var(--red);outline-offset:-1px}
 .round{margin-top:26px;background:#1f5c36;border-radius:18px;padding:14px;color:var(--onland)}
