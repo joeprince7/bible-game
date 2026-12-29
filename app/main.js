@@ -106,7 +106,7 @@ function climb(i) {
   if (lad.picked >= 0) return; lad.picked = i; const mine = lad;
   [...$('starts').children].forEach((b, k) => { b.disabled = true; b.classList.toggle('on', k === i); });
   reveal(); $('fog').classList.add('off'); $('say').textContent = '往上爬，遇到橫木就換邊……'; drawLines(); moveToken(0);
-  const end = route(i).end, dur = calm ? 300 : 2600; let t0 = 0;
+  const end = route(i).end, dur = calm ? 300 : 1300; let t0 = 0;
   const tick = t => {
     if (lad !== mine) return; t0 ||= t; const f = clamp((t - t0 - 350) / dur, 0, 1); moveToken(f);
     if (f < 1) return requestAnimationFrame(tick);
