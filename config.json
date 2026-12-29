@@ -20,7 +20,7 @@
     {"id": "basket", "name": "籃子接蘋果", "on": false, "time": 10, "full": 7},
     {"id": "cups", "name": "三杯猜珠子", "on": true, "time": 20, "full": 3},
     {"id": "freeze", "name": "一二三木頭人", "on": true, "time": 15, "full": 100},
-    {"id": "frog", "name": "青蛙過河", "on": true, "time": 15, "full": 5},
+    {"id": "frog", "name": "青蛙過河", "on": true, "time": 30, "full": 3},
     {"id": "bricks", "name": "打磚塊", "on": true, "time": 10, "full": 16},
     {"id": "jump", "name": "跳跳躲球", "on": true, "time": 10, "full": 5},
     {"id": "sticks", "name": "接棍子", "on": true, "time": 10, "full": 7},
