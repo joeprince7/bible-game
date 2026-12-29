@@ -34,7 +34,8 @@ h1 span:first-child{flex:none}
 .start:hover:enabled{background:#ffe9a8}
 .start:disabled{cursor:default;opacity:.65}
 .start.on{background:var(--red);color:#fff;opacity:1}
-.mid{position:relative;height:clamp(230px,42vh,330px);margin:-6px 0}
+/* 梯子的高度：用網址列還在時的畫面高度（svh）算，扣掉上下其他東西，讓整頁剛好放進手機畫面 */
+.mid{position:relative;height:clamp(200px,37vh,297px);height:clamp(165px,min(37.5svh,100svh - 157px - min(60vw,305px)),297px);margin:-6px 0}
 .mid svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fog{font-size:22px;isolation:isolate;z-index:1;position:absolute;inset:14% 0;color:#17324a;display:grid;place-items:center;text-align:center;font-weight:700;padding:12px;transition:opacity .45s}
 .fog svg{position:absolute;inset:-9% 0;width:100%;height:118%;z-index:-1}
