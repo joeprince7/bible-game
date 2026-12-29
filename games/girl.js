@@ -3,7 +3,7 @@
 // 每一款遊戲的人物都用這個檔案，改這裡全部一起變：
 //   at(c, x, y, 大小, k => S.girl(k, { back: true }))   全身，約 80 x 90，原點在中心
 //   at(c, x, y, 大小, S.avatar)                          圓形頭貼，半徑 50
-// 可用選項：back 背面、look 看左 -1 看右 1、smile 開心、step 走路、raise 舉右手、dress 衣服顏色（Girl.GREEN、Girl.BLUE）、t 秒數（髮絲飄動）
+// 可用選項：back 背面、look 看左 -1 看右 1、smile 開心、step 走路、raise 舉右手、hands 直接指定 [畫面左邊的手, 右邊的手] 的位置、dress 衣服顏色（Girl.GREEN、Girl.BLUE）、t 秒數（髮絲飄動）
 const Girl = (() => {
   const SKIN = '#ffe3cd', BLOUSE = '#fff6e6', INKB = '#54291c'; // INKB：深棕色輪廓線
   const GREEN = ['#4fae8c', '#33866b', '#8fd0ad'], BLUE = ['#5f9fdc', '#3a6ca6', '#a9d0f2'];
@@ -84,10 +84,11 @@ const Girl = (() => {
   return { SKIN, BLOUSE, INKB, GREEN, BLUE, hairBack, face, legs, body, limb, features, shape, curve };
 })();
 
-S.girl = (c, { back = false, look = 0, smile = false, step = 0, raise = 0, dress = Girl.GREEN, t = 0 } = {}) => {
+S.girl = (c, { back = false, look = 0, smile = false, step = 0, raise = 0, hands = null, dress = Girl.GREEN, t = 0 } = {}) => {
   c.save(); c.translate(0, 44); c.scale(.48, .48); c.translate(0, -445);
   const a = Math.sin(step) * 9, head = fn => at(c, 0, 305, 1.08, fn);
   const arms = () => { // 手自然放下，走路時前後擺；raise 0 到 1 把右手往上舉
+    if (hands) { hands.forEach(([x, y], i) => { const a = [i ? 19 : -19, 370]; Girl.limb(c, a, [(a[0] + x) / 2, Math.max(a[1], y) + 6], [x, y]); }); return; }
     Girl.limb(c, [-19, 370], [-31, 385], [-37, 402 + a]);
     if (raise) Girl.limb(c, [19, 368], [48, 362 - raise * 10], [76, 380 - raise * 90]); else Girl.limb(c, [19, 370], [31, 385], [37, 402 - a]);
   };
