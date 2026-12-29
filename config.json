@@ -24,6 +24,7 @@
     {"id": "bricks", "name": "打磚塊", "on": true, "time": 10, "full": 16},
     {"id": "jump", "name": "跳跳躲球", "on": true, "time": 10, "full": 5},
     {"id": "sticks", "name": "接棍子", "on": true, "time": 10, "full": 7},
+    {"id": "focus", "name": "專注一下", "on": true, "time": 30, "full": 1},
     {"id": "slice", "name": "切水果", "on": true, "time": 10, "full": 16},
     {"id": "pinball", "name": "彈珠台", "on": true, "time": 30, "full": 150},
     {"id": "leak", "name": "堵壩少女", "on": true, "time": 15, "full": 10},
