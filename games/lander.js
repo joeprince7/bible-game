@@ -19,7 +19,7 @@ const ship = (c, { fire = 0, smile = false, dizzy = false, look = 0, t = 0 } = {
 };
 const star = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .6283 - 1.571, q = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.fill(); };
 defineGame({
-  id: 'lander', name: '月球登陸', how: '按住畫面會噴火減速，船會往手指那邊飛。輕輕降落在平台上，一共三次。', time: 15, full: 5,
+  id: 'lander', name: '月球登陸', how: '按住畫面會噴火減速，船會往手指那邊飛。輕輕降落在平台上，一共三次。', time: 25, full: 5,
   say: s => s >= 6 ? '三次都輕輕降落，太完美了！' : s ? `登陸拿到 ${s} 分` : '太空船撞得滿頭包',
   icon(c) { box(c, 4, 4, 92, 92, 18, '#1d2f5e'); for (const [x, y, r] of [[20, 24, 5], [80, 20, 4], [84, 52, 3], [16, 56, 3]]) star(c, x, y, r, '#ffe9a8'); c.save(); c.beginPath(); c.roundRect(4, 4, 92, 92, 18); c.clip(); disc(c, 50, 120, 70, '#d9d5e4', 40); disc(c, 22, 91, 9, '#b5afc8', 3); c.restore(); at(c, 50, 84, .62, k => ship(k, { smile: true })); },
   make(g) {
